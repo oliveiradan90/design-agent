@@ -1,0 +1,21 @@
+# References for `figma-make-prototyping`
+
+Figma Make setup.
+
+Drop your team's material in this folder. The skill reads it before it starts and applies it over the general method in `SKILL.md`. Anything specific to your product or industry (regulation, domain patterns, tech stack, metrics, voice) belongs here, never in `SKILL.md`.
+
+## Add these files
+
+| File | What to put in it |
+| --- | --- |
+| `make-setup.md` | How your library is connected to Figma Make, and which file or space to use |
+| `motion-tokens.md` | Duration and easing tokens |
+| `make-prompt-library.md` | Prompts that have worked well for your team |
+
+## Tips
+
+- Markdown is best. Links to Notion pages, Figma files or repo paths work too, as long as the connector can open them.
+- Keep one topic per file and use the file names above, so the skill finds them.
+- Never put credentials, API keys or personal data in this folder.
+
+If this folder is empty, the skill uses the general method and tells the designer which reference would improve the result.

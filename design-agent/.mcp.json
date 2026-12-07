@@ -1,0 +1,42 @@
+{
+  "mcpServers": {
+    "notion": {
+      "type": "http",
+      "url": "${NOTION_MCP_URL:-https://mcp.notion.com/mcp}"
+    },
+    "jira": {
+      "type": "http",
+      "url": "${JIRA_MCP_URL:-https://mcp.atlassian.com/v1/mcp}"
+    },
+    "figma": {
+      "type": "http",
+      "url": "${FIGMA_MCP_URL:-https://mcp.figma.com/mcp}"
+    },
+    "mobbin": {
+      "type": "http",
+      "url": "${MOBBIN_MCP_URL}",
+      "headers": {
+        "Authorization": "Bearer ${MOBBIN_API_KEY}"
+      }
+    },
+    "github": {
+      "type": "http",
+      "url": "${GITHUB_MCP_URL:-https://api.githubcopilot.com/mcp/}",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_TOKEN}"
+      }
+    },
+    "analytics": {
+      "type": "http",
+      "url": "${ANALYTICS_MCP_URL}",
+      "headers": {
+        "Authorization": "Bearer ${ANALYTICS_API_KEY}"
+      }
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    }
+  }
+}

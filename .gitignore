@@ -1,0 +1,20 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# OS and editor
+.DS_Store
+Thumbs.db
+*.icloud
+.idea/
+.vscode/
+
+# Local scratch
+node_modules/
+__pycache__/
+*.pyc
+tmp/

@@ -1,0 +1,15 @@
+{
+  "name": "design-team-plugins",
+  "description": "design-agent: one /design-agent command that runs a product design team's workflow in Claude Code.",
+  "owner": {
+    "name": "oliveiradan90",
+    "url": "https://github.com/oliveiradan90"
+  },
+  "plugins": [
+    {
+      "name": "design-agent",
+      "source": "./design-agent",
+      "description": "One /design-agent command for the whole product design workflow, with human gates and the team's design system."
+    }
+  ]
+}
