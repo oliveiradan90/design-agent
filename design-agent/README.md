@@ -186,6 +186,10 @@ design-agent/
 - **Skill versions** are stored as `metadata.version` in each SKILL.md, because `version` is not a SKILL.md frontmatter field. The plugin version lives in `plugin.json`.
 - **Skills are hidden from the `/` menu** (`user-invocable: false`), so designers have one entry point. The orchestrator and agents still load them.
 
+## Privacy
+
+The plugin collects no data. See the [Privacy policy](https://github.com/oliveiradan90/design-agent/blob/main/PRIVACY.md). Support and issues: <https://github.com/oliveiradan90/design-agent/issues>.
+
 ## License
 
 MIT. See [LICENSE](LICENSE). Source and issues: <https://github.com/oliveiradan90/design-agent>.
