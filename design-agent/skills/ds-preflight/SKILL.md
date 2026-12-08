@@ -1,9 +1,9 @@
 ---
 name: ds-preflight
-description: Use before building any prototype, to check the designs against the design system library in Figma and code. Runs ds-linting, reads the Code Connect map to confirm every component has a coded counterpart, separates blocking issues from warnings, and logs library gaps. Returns a pass/fail report. Used by the Design Engineer (Prototype, pass 1).
+description: Use before building any prototype, to check the designs against the design system library in Figma and code. Runs ds-linting, reads the Code Connect map to confirm every component has a coded counterpart, separates blocking issues from warnings, and logs library gaps. Returns a pass/fail report. Used by the Design System Designer (Prototype, before the build gate).
 user-invocable: false
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Design system preflight
@@ -14,7 +14,7 @@ Make sure a prototype is built from parts that exist in both Figma and code, so 
 
 ## When to use
 
-- Always, as the Design Engineer's pass 1 in the Prototype phase, before the build question is asked.
+- Always, as the Design System Designer's step in the Prototype phase, before the build question is asked.
 - Before Deliver, if no preflight has run on the final designs.
 
 ## Inputs

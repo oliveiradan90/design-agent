@@ -3,7 +3,7 @@ name: request-routing
 description: Use after intake in every /design-agent run. Decides which phases a request needs (Discover, Define, Design, Prototype, Validate, Deliver, Learn), which specialist agents run each step and in what order, and which phases to skip, then produces a one-line execution plan. Also use to route no-go fixes and the designer's requested changes to the agent that owns them. Used by the Design Lead.
 user-invocable: false
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Request routing
@@ -15,7 +15,7 @@ Turn a free-text design request into the shortest execution plan that fully serv
 ## When to use
 
 - Step 2 of the Design Lead's run, after intake.
-- When an agent's return needs another agent: a no-go fix, a design system FAIL, a token gap.
+- When an agent's return needs another agent: a no-go fix, a design system FAIL, a token gap, or a library gap the designer decided at the library-gap gate.
 - When the designer requests changes at the final review.
 
 ## Inputs
@@ -31,10 +31,11 @@ Turn a free-text design request into the shortest execution plan that fully serv
 3. **Map intent to owners.** Use the ownership table: each kind of request maps to a phase, an agent and a skill.
 4. **Decide whether one agent is enough or a chain is needed**, using the signals below.
 5. **Order the steps.** Phases go in workflow order (Discover → Define → Design → Prototype → Validate → Deliver → Learn) unless the request says otherwise; for example, "measure what shipped, then rethink" is Learn → Discover. Within a phase, follow the step order in the phase map.
-6. **Add the design system check.** After every step that produces or changes a visual output (UI Designer, UX Writer in Figma, a prototype build, code sync), add a Design Engineer `ds-linting` step. For lint, token or library requests, use the Design Engineer on its own (plus the UI Designer for token proposals).
+6. **Add the design system check.** After every step that produces or changes a visual output (UI Designer, UX Writer in Figma, a prototype build, code sync), add a Design System Designer `ds-linting` step. For lint, component, token or library requests, use the Design System Designer on its own, plus the Design Engineer (`code-sync`) when an approved library change needs code.
 7. **Add the loops.**
    - Validate no-go: owning agent(s) → design system check → Validate again.
    - Design system FAIL: owning agent → check again.
+   - Library gap: library-gap gate → Design System Designer (`component-design`), or UI Designer (closest existing component), or backlog → check again.
    - Learn → Discover, when the request is about closing the loop.
 8. **Write the plan line:** `Plan: Phase [Agent → Agent] → Phase [Agent]. Skipping X: reason.` Show it to the designer and continue. Routing is not a gate; each phase's deliverable gate comes next.
 9. **Only if the request is truly ambiguous** (two readings lead to very different plans), ask one clarifying question with AskUserQuestion, offering both readings. Don't ask when one reading is clearly more likely.
@@ -48,9 +49,10 @@ Turn a free-text design request into the shortest execution plan that fully serv
 | Design Lead (orchestrator) | work-intake, request-routing, context-handoff, release-readiness, design-retro |
 | UX Researcher | research-planning, research-synthesis, competitive-benchmarking, synthetic-persona-testing, usability-testing, validation-reporting, continuous-insights, experiment-design, impact-reporting |
 | UX Designer | brief-builder, opportunity-prioritization, information-architecture, flow-mapping, prd-to-spec, figma-make-prototyping, synthetic-data, accessibility-audit |
-| UI Designer | ds-first-composition, design-critique, token-architecture, handoff-spec |
+| UI Designer | ds-first-composition, design-critique, handoff-spec |
 | UX Writer | ux-copy, localization |
-| Design Engineer | ds-linting, ds-preflight, ds-governance, code-prototyping, synthetic-data, feasibility-review, assistive-tech-simulation, code-sync, visual-qa |
+| Design Engineer | code-prototyping, synthetic-data, feasibility-review, assistive-tech-simulation, code-sync, visual-qa |
+| Design System Designer | ds-linting, ds-preflight, component-design, token-architecture, ds-governance |
 
 ### Ownership: who handles each kind of request
 
@@ -69,7 +71,7 @@ Turn a free-text design request into the shortest execution plan that fully serv
 | Write or review copy | Design | UX Writer | ux-copy |
 | Check layouts in other languages and locales | Design | UX Writer | localization |
 | Critique a design | Design | UI Designer | design-critique |
-| Check designs against the library before prototyping | Prototype | Design Engineer | ds-preflight |
+| Check designs against the library before prototyping | Prototype | Design System Designer | ds-preflight |
 | Build a code prototype | Prototype | Design Engineer | code-prototyping |
 | Build a Figma Make prototype | Prototype | UX Designer | figma-make-prototyping |
 | Fill a prototype with realistic or edge-case data | Prototype | Design Engineer (code) / UX Designer (Make) | synthetic-data |
@@ -82,25 +84,28 @@ Turn a free-text design request into the shortest execution plan that fully serv
 | Write up test results | Validate | UX Researcher | validation-reporting |
 | Dev handoff spec, acceptance criteria | Deliver | UI Designer | handoff-spec |
 | Scaffold components, update Storybook, Code Connect | Deliver | Design Engineer | code-sync |
+| Build the coded counterpart of an approved new component or token | DS work | Design Engineer | code-sync |
 | Visual QA against the build | Deliver | Design Engineer | visual-qa |
 | Friction dashboard, weekly insight digest | Learn | UX Researcher | continuous-insights |
 | Design an A/B test or read results | Learn | UX Researcher | experiment-design |
 | Report outcomes after launch | Learn | UX Researcher | impact-reporting |
 | Run a retro, clean the decision log | Learn | Design Lead | design-retro |
-| Lint a file or PR against the library | DS check | Design Engineer | ds-linting |
-| Token audit or proposal | DS check | UI Designer | token-architecture |
-| Library health, Figma/code sync, deprecations | DS check | Design Engineer | ds-governance |
+| Lint a file or PR against the library; is this the right component? | DS check | Design System Designer | ds-linting |
+| Create a component, variant, property or pattern | DS work | Design System Designer | component-design |
+| Token audit or proposal, theming, modes | DS work | Design System Designer | token-architecture |
+| Library health, Figma/code sync, deprecations, library changelog | DS work | Design System Designer | ds-governance |
 
 ### Routing fixes (no-go, design system FAIL, requested changes)
 
 | The fix is about | Goes to |
 | --- | --- |
-| Layout, visual hierarchy, component choice, states missing in screens | UI Designer |
+| Layout, visual hierarchy, component choice, states missing in screens; lint fixes in screens (wrong component, detached instance, wrong token) | UI Designer |
 | Wording, errors, labels, alt text, locale overflow | UX Writer |
 | Flow logic, IA, navigation, interaction, scope or spec gaps | UX Designer |
 | Code, DOM and ARIA, performance, prototype bugs, data | Design Engineer |
-| Missing token | UI Designer (token-architecture) |
-| Missing component | Logged as a library gap; the UI Designer proposes a workaround with existing components |
+| A component or token that is itself wrong (its states, contrast, API or docs) | Design System Designer (component-design or token-architecture) |
+| Missing component, variant or token | Library-gap gate: the designer chooses a new component (Design System Designer), the closest existing component (UI Designer), or the backlog |
+| An approved library change that needs code | Design Engineer (code-sync) |
 
 ### Deliverable questions (asked word for word at each phase's gate)
 
@@ -111,15 +116,15 @@ Record these exact questions in the plan. They are format choices; never replace
 | Discover | Notion page, HTML page or FigJam file? | — |
 | Define | Notion page, HTML page or FigJam file? | — |
 | Design | Figma file or prototype? | This is also the Figma-or-prototype gate |
-| Prototype | Figma Make prototype or real code prototype? | Asked after the Design Engineer's preflight pass (the code-or-Make gate) |
+| Prototype | Figma Make prototype or real code prototype? | Asked after the Design System Designer's preflight (the code-or-Make gate) |
 | Validate | Notion page, FigJam file or Figma Slides? | Go/no-go after release-readiness |
 | Deliver | HTML page, Figma canvas file, Notion page or FigJam file? | Approved for Dev before the phase starts |
 | Learn | Notion page, FigJam file, HTML page or Figma Slides? | — |
-| Design system checks | Notion page or HTML page for the report? (Lint comments always go on the Figma file or PR.) | Asked once per run |
+| Design system checks and work | Notion page or HTML page for the report? (Lint comments always go on the Figma file or PR; new components are built in a Figma library branch.) | Asked once per run. Library-gap gate whenever a gap is reported |
 
 ### Signals that one agent is enough
 
-- The request names one artifact and one action ("audit this screen", "write the error copy", "lint this PR").
+- The request names one artifact and one action ("audit this screen", "write the error copy", "lint this PR", "create a tooltip component").
 - The input already exists and only needs one transformation.
 - The request is a check, a review or an audit, not a creation.
 - The destination is a Jira task with a narrow name.
@@ -150,8 +155,8 @@ Within a phase, skip steps that aren't needed. For example, a copy-only request 
 | # | Request | Plan |
 | --- | --- | --- |
 | 1 | "Audit this screen for accessibility" | Validate [UX Designer (accessibility-audit) → Design Engineer (assistive-tech-simulation, if a live URL) → UX Researcher (validation-reporting)] |
-| 2 | "Spec and design the onboarding flow" | Define [UX Designer] → Design [UI Designer → UX Writer → UI Designer] → DS check [Design Engineer] |
-| 3 | "A new product area" | Discover [UX Researcher] → Define [UX Designer] → Design [UI Designer → UX Writer → UI Designer] → DS check → Prototype [Design Engineer preflight → build gate → Design Engineer or UX Designer] → DS check → Validate [UX Researcher → UX Designer → Design Engineer → Design Lead → UX Researcher] → Deliver [UI Designer → Design Engineer] → DS check → Learn [UX Researcher → Design Lead] |
+| 2 | "Spec and design the onboarding flow" | Define [UX Designer] → Design [UI Designer → UX Writer → UI Designer] → DS check [Design System Designer] |
+| 3 | "A new product area" | Discover [UX Researcher] → Define [UX Designer] → Design [UI Designer → UX Writer → UI Designer] → DS check → Prototype [Design System Designer preflight → build gate → Design Engineer or UX Designer] → DS check → Validate [UX Researcher → UX Designer → Design Engineer → Design Lead → UX Researcher] → Deliver [UI Designer → Design Engineer] → DS check → Learn [UX Researcher → Design Lead] |
 | 4 | "What are competitors doing for account recovery?" | Discover [UX Researcher (competitive-benchmarking)] |
 | 5 | "Synthesise these 12 interview transcripts" | Discover [UX Researcher (research-synthesis)] |
 | 6 | "Write the brief for reducing sign-up drop-off" | Define [UX Designer (brief-builder)] |
@@ -162,16 +167,19 @@ Within a phase, skip steps that aren't needed. For example, a copy-only request 
 | 11 | "Rewrite the error messages on the settings page" | Design [UX Writer (ux-copy)] → DS check (if Figma changed) |
 | 12 | "Will this layout work in German and Arabic?" | Design [UX Writer (localization) → UI Designer (if structural fixes)] → DS check |
 | 13 | "Critique this Figma file" | Design [UI Designer (design-critique)] → DS check |
-| 14 | "Build a clickable prototype of the new search" | Prototype [Design Engineer (ds-preflight) → build gate → Design Engineer or UX Designer → Design Engineer (feasibility-review)] → DS check |
+| 14 | "Build a clickable prototype of the new search" | Prototype [Design System Designer (ds-preflight) → build gate → Design Engineer or UX Designer → Design Engineer (feasibility-review)] → DS check |
 | 15 | "Is this ready to ship?" | Validate [any missing checks → Design Lead (release-readiness) → go/no-go gate → UX Researcher (validation-reporting)] |
 | 16 | "Hand off the profile redesign to engineering" | Deliver [Approved for Dev gate → UI Designer (handoff-spec) → Design Engineer (code-sync)] → DS check |
 | 17 | "QA the build against the designs" | Deliver [Design Engineer (visual-qa)] |
 | 18 | "How did the new dashboard perform after launch?" | Learn [UX Researcher (impact-reporting)] |
 | 19 | "Set up an A/B test for the new pricing page" | Learn [UX Researcher (experiment-design)] |
-| 20 | "Check this file for detached components and hardcoded colours" | DS check [Design Engineer (ds-linting)] |
-| 21 | "Are Figma and code tokens in sync?" | DS check [Design Engineer (ds-governance) → UI Designer (token-architecture, for proposals)] |
+| 20 | "Check this file for detached components and hardcoded colours" | DS check [Design System Designer (ds-linting)] |
+| 21 | "Are Figma and code tokens in sync?" | DS work [Design System Designer (ds-governance → token-architecture, for proposals)] |
 | 22 | "Redesign the dashboard and test it with users" | Define [UX Designer (prd-to-spec), if no spec] → Design [UI Designer → UX Writer → UI Designer] → DS check → Prototype → DS check → Validate |
 | 23 | "What did we learn this quarter and what should we research next?" | Learn [UX Researcher (continuous-insights) → Design Lead (design-retro)] → Discover [UX Researcher (research-planning)] |
+| 24 | "We need a date range picker in the library" | DS work [Design System Designer (component-design) → decisions (publish?) → Design Engineer (code-sync, once approved)] → DS check |
+| 25 | "Are we using the right components on the account settings screens?" | DS check [Design System Designer (ds-linting, component usage)] → fixes [UI Designer], if any |
+| 26 | "Add a dark mode" | DS work [Design System Designer (token-architecture → ds-governance for the release)] → Design Engineer (code-sync, once approved) |
 
 ## Output
 
@@ -186,7 +194,8 @@ Write the plan into the decision log.
 
 - [ ] Every phase and agent in the plan is justified by the request or by a missing input.
 - [ ] Skipped phases and steps are named, with a reason.
-- [ ] A Design Engineer check follows every visual output.
+- [ ] A Design System Designer check follows every visual output.
+- [ ] Library gaps go to the library-gap gate, never straight to a new component.
 - [ ] Validate isn't skipped before Deliver for a new or changed flow.
 - [ ] Each fix goes to the agent that owns it.
 - [ ] The plan line is one line.

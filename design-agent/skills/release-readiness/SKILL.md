@@ -3,7 +3,7 @@ name: release-readiness
 description: Use when deciding whether a design is ready to go to delivery. Weighs the validation findings against the go/no-go criteria and the brief, decides which agent owns each fix (UI Designer, UX Writer, UX Designer or Design Engineer), and returns a go/no-go recommendation with reasons. The designer makes the decision; the gate re-runs after fixes. Used by the Design Lead (Validate).
 user-invocable: false
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Release readiness
@@ -14,7 +14,7 @@ Turn the evidence into a clear, reasoned **recommendation** for the go/no-go gat
 
 ## When to use
 
-- In the Validate phase, after the UX Researcher, UX Designer and Design Engineer have returned their gate inputs. The Design Lead runs this in the main conversation, because only the Lead sees every agent's evidence.
+- In the Validate phase, after the UX Researcher, UX Designer and Design Engineer have returned their gate inputs, with the Design System Designer's latest design system check. The Design Lead runs this in the main conversation, because only the Lead sees every agent's evidence.
 - After a fix loop, to re-run the gate.
 - "Is this ready to ship?", "can we hand this off?".
 
@@ -41,7 +41,7 @@ Turn the evidence into a clear, reasoned **recommendation** for the go/no-go gat
    - Wording, error messages, labels, alt text, locale overflow → **UX Writer**.
    - Flow logic, IA, navigation, interaction, spec gaps; Figma Make prototype issues → **UX Designer**.
    - Code, DOM and ARIA, performance, data, code prototype or build bugs → **Design Engineer**.
-   - Library-level problems → library gap logged by the **Design Engineer** (and a token proposal from the **UI Designer** if it's a token), plus a workaround from the UI Designer.
+   - Library-level problems (a component or token is itself at fault, or missing) → **Design System Designer**, as a library gap; the designer decides at the library-gap gate whether it gets a new or fixed component, a workaround from the UI Designer, or goes to the backlog.
 7. **Define the re-run:** which checks must run again (only the affected ones, plus preflight if visuals changed).
 8. **Return** the recommendation, reasons per criterion, the fix routing and the re-run plan, flagged clearly as a recommendation for the designer.
 
@@ -91,7 +91,7 @@ Criteria:
  3 Design system preflight: met / not met: evidence
  4 Brief success criteria: met / not met / after launch: evidence
 Accepted risks: [from decision log]
-Fix routing (if NO-GO): [finding → UI Designer | UX Writer | UX Designer | Design Engineer]
+Fix routing (if NO-GO): [finding → UI Designer | UX Writer | UX Designer | Design Engineer | Design System Designer]
 Re-run plan: [checks to repeat]
 Excluded from gate: synthetic results (n findings, listed for context)
 ```
@@ -101,7 +101,7 @@ Excluded from gate: synthetic results (n findings, listed for context)
 - [ ] Every criterion was evaluated with evidence.
 - [ ] Synthetic results were excluded from the gate.
 - [ ] "Not measurable" is never treated as met.
-- [ ] Every no-go fix has an owner agent (UI Designer, UX Writer, UX Designer or Design Engineer).
+- [ ] Every no-go fix has an owner agent (UI Designer, UX Writer, UX Designer, Design Engineer or Design System Designer).
 - [ ] The re-run plan is specific.
 - [ ] It is clearly stated that the designer decides.
 

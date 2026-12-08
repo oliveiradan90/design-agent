@@ -2,6 +2,33 @@
 
 All notable changes to this plugin are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the plugin uses [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-08
+
+### Added
+
+- **Design System Designer** agent. It owns everything about the design system: the always-on checks, the library preflight before prototypes, new components, tokens and governance.
+- `component-design` skill: creates new components, variants, properties and patterns by the library's rules. It climbs a reuse ladder first (use as is → compose → extend → new component → new pattern), then defines anatomy, API, every state, token bindings, layout, accessibility and content rules, builds the component only in a Figma library branch, documents it (including "when not to use"), and plans its coded counterpart. It returns a proposal and never publishes the library.
+- **Component usage checks** in `ds-linting`: the right component for the job, allowed variant and property combinations, nesting, content limits and outdated instances, checked against each component's own documentation.
+- **Library-gap gate** in the Design Lead: whenever an agent reports a missing component, variant or token, the designer chooses to design a new component, use the closest existing one, or log it for the backlog.
+- `request-routing` examples for design system work: a new component request, a component-usage check and a dark-mode token request.
+- `usage-guidelines.md` in `skills/ds-linting/references/README.md`: where teams point the lint to each component's usage rules.
+
+### Changed
+
+- `ds-linting`, `ds-preflight` and `ds-governance` moved from the Design Engineer to the Design System Designer; `token-architecture` moved from the UI Designer.
+- The Design Engineer now focuses on code: prototypes, feasibility, assistive-technology walkthroughs, code sync and visual QA, plus building the coded counterpart of approved library components and tokens (`code-sync`).
+- The UI Designer applies design system fixes in the screens and swaps in components decided at the library-gap gate.
+- Fix routing: problems in a component or token itself go to the Design System Designer; lint fixes in screens go to the UI Designer.
+- The Design Lead now has eight human gates (library gap added). Its team table, phase map, plan example and gates table name the Design System Designer for design system checks, prototype preflight and Deliver lint.
+- `ds-first-composition`: missing components go through the library-gap gate to `component-design` instead of being drawn as one-offs.
+- `release-readiness`: library-level fixes go to the Design System Designer through the library-gap gate.
+- `context-handoff`: new handoff matrix rows for the Design System Designer (checks, preflight, new components, tokens, governance), the Design Engineer's library code and the UI Designer's library-gap swaps.
+- `work-intake`: the role list includes the Design System Designer.
+- Notion template: a library-gaps table, a component-usage column in the design system checks, the Figma library branch link and the Design System Designer's sections. The validation report lists the Design System Designer as a fix owner.
+- READMEs and `AGENTS.md`: six agents, 37 skills, eight gates.
+- Plugin icon redrawn with six role nodes.
+- Every changed skill's `metadata.version` is now 0.3.0.
+
 ## [0.2.0] - 2026-12-07
 
 ### Changed

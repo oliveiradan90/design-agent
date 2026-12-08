@@ -1,9 +1,9 @@
 ---
 name: ds-governance
-description: Use for the health of the design system over time. Keeps the Figma library and the repo in sync, applies the contribution model, semantic versioning and changelogs, manages deprecation, reads usage analytics and detects duplicates, and produces a monthly health report and deprecation proposals. Used by the Design Engineer (design system checks).
+description: Use for the health of the design system over time. Keeps the Figma library and the repo in sync, applies the contribution model, semantic versioning and changelogs, manages deprecation, reads usage analytics and detects duplicates, and produces a monthly health report and deprecation proposals. Used by the Design System Designer (governance).
 user-invocable: false
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Design system governance
@@ -34,7 +34,7 @@ Keep the design system healthy, trusted and in sync across design and code, so t
 6. **Deprecation candidates:** low usage, duplicates, replaced components, high detach rate.
 7. **Versioning and changelog:** classify pending changes with semantic versioning; draft changelog entries.
 8. **Write the monthly health report** and **deprecation proposals.**
-9. **Return** everything as proposals. Library owners decide.
+9. **Return** everything as proposals. Library owners decide. Repeated gaps that the owners accept as contributions go to `component-design`.
 
 ## Knowledge
 

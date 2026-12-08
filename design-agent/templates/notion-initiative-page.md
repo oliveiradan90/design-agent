@@ -18,11 +18,11 @@
 | Discover | yes / no | UX Researcher | | |
 | Define | yes / no | UX Designer | | |
 | Design | yes / no | UI Designer, UX Writer | Figma file / prototype | |
-| Prototype | yes / no | Design Engineer, UX Designer (Make) | Figma Make / real code | |
+| Prototype | yes / no | Design System Designer (preflight), Design Engineer, UX Designer (Make) | Figma Make / real code | |
 | Validate | yes / no | UX Researcher, UX Designer, Design Engineer, Design Lead | | |
 | Deliver | yes / no | UI Designer, Design Engineer | (Approved for Dev: yes / no) | |
 | Learn | yes / no | UX Researcher, Design Lead | | |
-| Design system checks | always on | Design Engineer, UI Designer (tokens) | | |
+| Design system checks and work | always on | Design System Designer; Design Engineer (code for approved library changes) | | |
 
 ---
 
@@ -73,7 +73,8 @@ Synthetic results are hypotheses: source type "synthetic", confidence at most "l
 
 ## Prototype
 
-**Design Engineer:** {{preflight report; code prototype URL, datasets, feasibility risk list}}
+**Design System Designer:** {{preflight report and library gaps}}
+**Design Engineer:** {{code prototype URL, datasets, feasibility risk list}}
 **UX Designer:** {{Figma Make prototype, datasets, prompt log (if Make was chosen)}}
 
 ## Validate
@@ -99,11 +100,17 @@ Approved for Dev: {{by, date}}
 
 ## Design system checks
 
-**Design Engineer:** {{lint results per phase, health report, Figma ↔ repo mismatches, library gaps}}
-**UI Designer:** {{token audits and proposals}}
+**Design System Designer:** {{lint results per phase (including component usage), token audits and proposals, health report, Figma ↔ repo mismatches}}
 
-| Phase checked | Date | Result | Blocking | Warnings | Link |
-| --- | --- | --- | --- | --- | --- |
+| Phase checked | Date | Result | Blocking | Warnings | Usage issues | Link |
+| --- | --- | --- | --- | --- | --- | --- |
+
+### Library gaps
+
+| Gap (need · where) | Closest existing component | Designer decision (new component / closest existing / backlog) | Proposal link (Figma branch) | Status (proposed / approved / published / coded) |
+| --- | --- | --- | --- | --- |
+
+**Design Engineer:** {{coded counterparts of approved components and tokens: PRs, stories, Code Connect}}
 
 ---
 
@@ -112,6 +119,7 @@ Approved for Dev: {{by, date}}
 | Type | Link | Owner |
 | --- | --- | --- |
 | Figma file | | UI Designer |
+| Figma library branch | | Design System Designer |
 | FigJam file | | UX Researcher / UX Designer |
 | Figma Slides | | UX Researcher |
 | HTML page | | |

@@ -36,7 +36,7 @@ Next: {{what happens next}}
 
 ## 3. Findings by severity
 
-| # | Severity (0–4) | Finding | Task / screen | Frequency (n of N) | Evidence | Recommendation | Fix owner (UI Designer / UX Writer / UX Designer / Design Engineer) |
+| # | Severity (0–4) | Finding | Task / screen | Frequency (n of N) | Evidence | Recommendation | Fix owner (UI Designer / UX Writer / UX Designer / Design Engineer / Design System Designer) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | | 4 | | | | | | |
 | | 3 | | | | | | |
@@ -66,7 +66,7 @@ All evidence is anonymised. Synthetic evidence, if shown, is labelled "synthetic
 | 4 Brief success criteria met | met / not met / after launch | |
 
 **Recommendation:** {{GO / NO-GO}}, because {{reasons}}.
-**If NO-GO, fixes go to:** {{UI Designer: … · UX Writer: … · UX Designer: … · Design Engineer: …}}
+**If NO-GO, fixes go to:** {{UI Designer: … · UX Writer: … · UX Designer: … · Design Engineer: … · Design System Designer: …}}
 **Re-run plan:** {{checks to repeat}}
 
 ## 6. Decision

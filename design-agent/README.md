@@ -2,7 +2,7 @@
 
 One shared, repeatable product design workflow for Claude Code.
 
-Designers type **`/design-agent <request>`**. The **Design Lead** (the orchestrator) works out which phases the request needs (Discover, Define, Design, Prototype, Validate, Deliver, Learn) and which of five specialists does each step: UX Researcher, UX Designer, UI Designer, UX Writer and Design Engineer. It asks the designer at every human gate, delegates the work, and saves everything to one Notion page (plus a Jira epic or task when asked). Every visual output uses only the team's design system. The plugin holds general methods only; your product's specifics go in `references/` folders, so the same plugin works for any product in any industry.
+Designers type **`/design-agent <request>`**. The **Design Lead** (the orchestrator) works out which phases the request needs (Discover, Define, Design, Prototype, Validate, Deliver, Learn) and which of six specialists does each step: UX Researcher, UX Designer, UI Designer, UX Writer, Design Engineer and Design System Designer. It asks the designer at every human gate, delegates the work, and saves everything to one Notion page (plus a Jira epic or task when asked). Every visual output uses only the team's design system, and the Design System Designer checks that the right components are used and that new ones follow the library's rules. The plugin holds general methods only; your product's specifics go in `references/` folders, so the same plugin works for any product in any industry.
 
 ```
 /design-agent Audit this screen for accessibility
@@ -17,8 +17,8 @@ Designers type **`/design-agent <request>`**. The **Design Lead** (the orchestra
 | Part | Count | Where |
 | --- | --- | --- |
 | Design Lead: the orchestrator and the `/design-agent` entry point | 1 | `skills/design-agent/SKILL.md` |
-| Specialist agents (subagents) | 5 | `agents/` |
-| Skills | 36 (37 slots: `synthetic-data` is shared by the UX Designer and the Design Engineer) | `skills/<name>/` |
+| Specialist agents (subagents) | 6 | `agents/` |
+| Skills | 37 (38 slots: `synthetic-data` is shared by the UX Designer and the Design Engineer) | `skills/<name>/` |
 | Templates | 4 | `templates/` |
 | Connector config | 7 servers | `.mcp.json` |
 
@@ -29,9 +29,10 @@ Designers type **`/design-agent <request>`**. The **Design Lead** (the orchestra
 | **Design Lead** (orchestrator, main conversation) | work-intake, request-routing, context-handoff, release-readiness, design-retro |
 | **UX Researcher** | research-planning, research-synthesis, competitive-benchmarking, synthetic-persona-testing, usability-testing, validation-reporting, continuous-insights, experiment-design, impact-reporting |
 | **UX Designer** | brief-builder, opportunity-prioritization, information-architecture, flow-mapping, prd-to-spec, figma-make-prototyping, synthetic-data, accessibility-audit |
-| **UI Designer** | ds-first-composition, design-critique, token-architecture, handoff-spec |
+| **UI Designer** | ds-first-composition, design-critique, handoff-spec |
 | **UX Writer** | ux-copy, localization |
-| **Design Engineer** | ds-linting, ds-preflight, ds-governance, code-prototyping, synthetic-data, feasibility-review, assistive-tech-simulation, code-sync, visual-qa |
+| **Design Engineer** | code-prototyping, synthetic-data, feasibility-review, assistive-tech-simulation, code-sync, visual-qa |
+| **Design System Designer** | ds-linting, ds-preflight, component-design, token-architecture, ds-governance |
 
 ### The flow
 
@@ -41,17 +42,17 @@ The phases stay the same. In each phase, the Design Lead calls the agents that o
 | --- | --- | --- |
 | **Discover** | UX Researcher: research plan → competitor benchmark → synthetic friction scan → synthesis | Notion page, HTML page or FigJam file? |
 | **Define** | UX Designer: brief → prioritisation → IA → flows → UX spec | Notion page, HTML page or FigJam file? |
-| **Design** | UI Designer: screens → UX Writer: copy, localization → UI Designer: critique and fixes → Design Engineer: design system check | Figma file or prototype? |
-| **Prototype** | Design Engineer: library preflight → *build gate* → code (Design Engineer) or Figma Make (UX Designer) → data → feasibility → design system check | Figma Make or real code prototype? |
+| **Design** | UI Designer: screens → UX Writer: copy, localization → UI Designer: critique and fixes → Design System Designer: design system check | Figma file or prototype? |
+| **Prototype** | Design System Designer: library preflight → *build gate* → code (Design Engineer) or Figma Make (UX Designer) → data → feasibility → design system check | Figma Make or real code prototype? |
 | **Validate** | UX Researcher: usability → UX Designer: accessibility audit → Design Engineer: assistive-tech walkthroughs → Design Lead: go/no-go recommendation → *gate* → UX Researcher: report | Notion page, FigJam file or Figma Slides? |
-| **Deliver** | *Approved for Dev gate* → UI Designer: handoff spec → Design Engineer: code sync, visual QA, design system check | HTML page, Figma canvas file, Notion page or FigJam file? |
+| **Deliver** | *Approved for Dev gate* → UI Designer: handoff spec → Design Engineer: code sync, visual QA → Design System Designer: design system check on the PRs | HTML page, Figma canvas file, Notion page or FigJam file? |
 | **Learn** | UX Researcher: insights, experiments, impact → Design Lead: retro | Notion page, FigJam file, HTML page or Figma Slides? |
-| *Design system checks* (always on) | Design Engineer after every visual output; UI Designer for token gaps | Notion page or HTML page? (Lint comments always go on Figma and PRs.) |
+| *Design system work* (always on) | Design System Designer: checks after every visual output (including component usage), new components after the library-gap gate, tokens, governance → Design Engineer: code for approved library changes | Notion page or HTML page? (Lint comments always go on Figma and PRs.) |
 
 ### How it works
 
 - **The Design Lead runs in the main conversation**, and is the only part that talks to the designer. Subagents can't ask questions mid-run, so the Lead asks every gate question before or between agent runs and passes the answers on. The Lead runs `release-readiness` and `design-retro` itself, because both need evidence from several agents and only the Lead sees all of it.
-- **The five agents are subagents.** Each gets the request, the phase, the gate answers and the slice of shared context it needs. Each runs its skills (preloaded through the `skills` field) and returns a fixed structure: result, deliverable, context updates, gate input, decisions needed, handoff, library gaps, and missing connectors and references. Agents can't start other agents (`Agent` is in their `disallowedTools`), so all routing stays with the Lead.
+- **The six agents are subagents.** Each gets the request, the phase, the gate answers and the slice of shared context it needs. Each runs its skills (preloaded through the `skills` field) and returns a fixed structure: result, deliverable, context updates, gate input, decisions needed, handoff, library gaps, and missing connectors and references. Agents can't start other agents (`Agent` is in their `disallowedTools`), so all routing stays with the Lead.
 - **Shared context:** the brief, the decision log and the insight repository live on the initiative's Notion page, organised by phase. Each output is tagged with the role that produced it.
 - **Not linear:** `request-routing` can call one agent, a chain, or the full run, in any order. A no-go or a failed design system check goes straight to the agent that owns the fix.
 
@@ -64,9 +65,10 @@ The workflow stops and asks the designer at each of these. It never assumes the 
 | Intake | Start | Notion page, Jira epic or Jira task (plus name and owner for Jira) |
 | Deliverable format | Before every phase | The format from that phase's list |
 | Figma or prototype | Design | Hand off a Figma file, or build a prototype |
-| Code or Figma Make | Prototype, after the Design Engineer's preflight | Real production stack, or Figma Make |
+| Code or Figma Make | Prototype, after the Design System Designer's preflight | Real production stack, or Figma Make |
 | Go / no-go | Validate, after the Design Lead's recommendation | Send to delivery, or back to fix |
 | Approved for Dev | Before Deliver | The design is ready to build |
+| Library gap | Whenever an agent reports a missing component, variant or token | Design a new component (Design System Designer), use the closest existing one, or log it for the backlog |
 | Final review | End | Approve the Notion page |
 
 ---
@@ -133,7 +135,7 @@ The plugin ships with `.mcp.json` placeholders. It contains **no credentials**. 
 ```
 
 1. The Design Lead asks where the result should live (Notion page, Jira epic or Jira task). For Jira it also asks the name and the person responsible.
-2. It shows a one-line plan, for example: `Plan: Define [UX Designer] → Design [UI Designer → UX Writer → UI Designer] → DS check [Design Engineer].`
+2. It shows a one-line plan, for example: `Plan: Define [UX Designer] → Design [UI Designer → UX Writer → UI Designer] → DS check [Design System Designer].`
 3. Before each phase, it asks for the deliverable format, plus that phase's gates.
 4. Agents do the work. You answer any decisions they raise (library gaps, go/no-go, and so on).
 5. Everything is saved to the Notion page; the Jira item is created and linked.
@@ -151,7 +153,7 @@ Start with the files that unlock the most:
 
 | File | Why |
 | --- | --- |
-| `skills/ds-linting/references/source-of-truth.md` | Tells the Design Engineer whether the Figma library or the GitHub repo defines the rules (template provided) |
+| `skills/ds-linting/references/source-of-truth.md` | Tells the Design System Designer whether the Figma library or the GitHub repo defines the rules (template provided) |
 | `skills/release-readiness/references/gate-criteria.md` | Your go/no-go criteria (defaults provided) |
 | `skills/work-intake/references/notion-settings.md`, `jira-settings.md` | Where pages and tickets go |
 | `skills/code-prototyping/references/stack.md`, `skills/code-sync/references/stack.md` | Your production stack; required before any code is written |
@@ -173,10 +175,10 @@ design-agent/
 ├── .mcp.json
 ├── README.md
 ├── CHANGELOG.md
-├── agents/                 ux-researcher, ux-designer, ui-designer, ux-writer, design-engineer
+├── agents/                 ux-researcher, ux-designer, ui-designer, ux-writer, design-engineer, design-system-designer
 ├── skills/
 │   ├── design-agent/       the Design Lead (/design-agent orchestrator)
-│   └── <skill>/            SKILL.md + references/README.md  (36 workflow skills)
+│   └── <skill>/            SKILL.md + references/README.md  (37 workflow skills)
 └── templates/              Notion page, Jira epic, Jira task, validation report
 ```
 

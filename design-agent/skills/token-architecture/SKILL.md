@@ -1,9 +1,9 @@
 ---
 name: token-architecture
-description: Use when tokens need auditing, a new token is proposed, or theming and modes are involved. Reads tokens from Figma variables or the repo's token files, checks tiers (primitive, semantic, component), W3C DTCG format, theming and modes, and naming, and returns token audits and proposals. Used by the UI Designer (design system checks).
+description: Use when tokens need auditing, a new token is proposed, or theming and modes are involved. Reads tokens from Figma variables or the repo's token files, checks tiers (primitive, semantic, component), W3C DTCG format, theming and modes, and naming, and returns token audits and proposals. Used by the Design System Designer (tokens), and inside component-design.
 user-invocable: false
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Token architecture
@@ -15,7 +15,8 @@ Keep the token system coherent and scalable, so every design decision is express
 ## When to use
 
 - "Audit our tokens", "do we need a new token?", "set up dark mode", "are Figma and code tokens the same?".
-- When `ds-linting` finds a token gap or repeated misuse.
+- When `ds-linting` or `code-sync` finds a token gap or repeated misuse.
+- Inside `component-design`, when a new component needs component tokens or a semantic token that doesn't exist.
 - Before adding a theme, brand or density mode.
 
 ## Inputs

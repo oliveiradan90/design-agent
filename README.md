@@ -2,7 +2,7 @@
 
 **One command for a product design team's workflow in Claude Code.**
 
-Type `/design-agent <what you need>`. A **Design Lead** works out which phases the request needs (Discover, Define, Design, Prototype, Validate, Deliver, Learn) and hands each step to the right specialist: **UX Researcher**, **UX Designer**, **UI Designer**, **UX Writer** or **Design Engineer**. It stops to ask you at every decision that's yours to make. Everything lands on one Notion page, plus a Jira epic or task if you want one.
+Type `/design-agent <what you need>`. A **Design Lead** works out which phases the request needs (Discover, Define, Design, Prototype, Validate, Deliver, Learn) and hands each step to the right specialist: **UX Researcher**, **UX Designer**, **UI Designer**, **UX Writer**, **Design Engineer** or **Design System Designer**. It stops to ask you at every decision that's yours to make. Everything lands on one Notion page, plus a Jira epic or task if you want one.
 
 ```
 /design-agent Audit this screen for accessibility
@@ -11,8 +11,8 @@ Type `/design-agent <what you need>`. A **Design Lead** works out which phases t
 ```
 
 - **Not linear:** one specialist, a few, or the full run, in any order.
-- **Human gates:** you choose the destination, every deliverable format, Figma or prototype, code or Figma Make, go/no-go, and Approved for Dev, and you do the final review.
-- **Always on-system:** every visual output uses only your design system's components and tokens. The Design Engineer checks every visual output against your Figma library or repo.
+- **Human gates:** you choose the destination, every deliverable format, Figma or prototype, code or Figma Make, go/no-go, Approved for Dev, and whether a library gap becomes a new component, and you do the final review.
+- **Always on-system:** every visual output uses only your design system's components and tokens. The Design System Designer checks every visual output against your Figma library or repo, including whether the right component is used, and designs new components by the library's rules when you ask for them.
 - **Industry-agnostic:** skills hold general methods. Your product's regulation, stack, metrics and voice go in each skill's `references/` folder.
 
 ## Install
@@ -38,7 +38,7 @@ claude --plugin-dir ./design-agent
 
 | Path | What it is |
 | --- | --- |
-| [`design-agent/`](design-agent/) | The plugin: Design Lead orchestrator, 5 agents, 36 skills, templates, connector placeholders |
+| [`design-agent/`](design-agent/) | The plugin: Design Lead orchestrator, 6 agents, 37 skills, templates, connector placeholders |
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Marketplace manifest, so you can install with `/plugin marketplace add` |
 | [`scripts/check_plugin.py`](scripts/check_plugin.py) | Structure checks run in CI |
 | [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md) | Conventions for anyone (human or AI) editing the plugin |

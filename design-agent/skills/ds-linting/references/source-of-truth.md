@@ -1,6 +1,6 @@
 # Design system source of truth
 
-The Design Engineer never invents rules when it runs design system checks. It follows the source named here.
+The Design System Designer never invents rules when it runs design system checks. It follows the source named here.
 Fill this in once for the whole team. Until you do, the agent lints against whichever
 source is connected (the Figma library first) and reports "Missing reference: source-of-truth.md".
 

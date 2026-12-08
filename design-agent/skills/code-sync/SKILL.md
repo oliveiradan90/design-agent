@@ -1,9 +1,9 @@
 ---
 name: code-sync
-description: Use when designs and code must stay in step during delivery. Maps tokens to code, scaffolds component usage in the team's front-end stack and coded component library, maintains Code Connect mappings, and keeps Storybook docs (CSF stories, args, controls) and component API docs current. Used by the Design Engineer (Deliver).
+description: Use when designs and code must stay in step during delivery. Maps tokens to code, scaffolds component usage in the team's front-end stack and coded component library, maintains Code Connect mappings, and keeps Storybook docs (CSF stories, args, controls) and component API docs current. Used by the Design Engineer (Deliver, and library code after a component or token proposal is approved).
 user-invocable: false
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Code sync
@@ -17,6 +17,7 @@ Keep the design and the code describing the same thing: the same tokens, the sam
 - During Deliver, after the UI Designer's dev spec.
 - "Update Storybook", "scaffold the components", "map this to code", "add Code Connect".
 - When `ds-governance` finds Figma and code drift on components used in this initiative.
+- After the designer and library owners approve a `component-design` or `token-architecture` proposal: build the coded counterpart from the property mapping (Figma property → code prop → type → default), the Code Connect plan and the story list. Use the proposal's names exactly; any change to the API goes back to the Design System Designer.
 
 ## Inputs
 

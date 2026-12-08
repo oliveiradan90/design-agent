@@ -1,8 +1,8 @@
 {
   "name": "design-agent",
   "displayName": "Design Agent",
-  "version": "0.2.0",
-  "description": "One /design-agent command: a Design Lead routes product design work through Discover, Define, Design, Prototype, Validate, Deliver and Learn with five specialist agents, human gates and the team's design system.",
+  "version": "0.3.0",
+  "description": "One /design-agent command: a Design Lead routes product design work through Discover, Define, Design, Prototype, Validate, Deliver and Learn with six specialist agents, human gates and the team's design system.",
   "author": {
     "name": "oliveiradan90",
     "url": "https://github.com/oliveiradan90"

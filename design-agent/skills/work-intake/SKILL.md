@@ -3,7 +3,7 @@ name: work-intake
 description: Use at the start and end of every /design-agent run to ask where the result should live (Notion page, Jira epic or Jira task), collect the name and owner, create the initiative's Notion page from the template, and create the linked Jira epic or task. Used by the Design Lead.
 user-invocable: false
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Work intake
@@ -68,7 +68,7 @@ From `templates/notion-initiative-page.md`:
 3. Brief.
 4. Decision log.
 5. Insight repository.
-6. One section per phase: Discover, Define, Design, Prototype, Validate, Deliver, Learn, plus Design system checks. Each output is tagged with the agent that produced it (UX Researcher, UX Designer, UI Designer, UX Writer, Design Engineer, Design Lead).
+6. One section per phase: Discover, Define, Design, Prototype, Validate, Deliver, Learn, plus Design system checks. Each output is tagged with the agent that produced it (UX Researcher, UX Designer, UI Designer, UX Writer, Design Engineer, Design System Designer, Design Lead).
 7. Links block: Figma, FigJam, Figma Slides, HTML pages, prototypes, Mobbin collections, PRs.
 8. Final review: approval status, approver, date, requested changes.
 

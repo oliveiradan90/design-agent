@@ -12,6 +12,7 @@ Drop your team's material in this folder. The skill reads it before it starts an
 | `lint-rules.md` | Extra team rules, severities, allowed overrides |
 | `naming-conventions.md` | Layer, component and token naming |
 | `exceptions.md` | Standing exceptions approved by the library owners |
+| `usage-guidelines.md` | Links to each component's usage documentation, if it lives outside the library or Storybook |
 
 ## Tips
 

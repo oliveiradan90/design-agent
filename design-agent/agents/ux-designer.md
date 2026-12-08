@@ -39,7 +39,7 @@ Run only the skills listed in the Design Lead's packet, in this order:
 4. `flow-mapping`: the flows that best explain the idea to its audience, drawn in FigJam.
 5. `prd-to-spec`: every state, role, micro-interaction, edge case and analytics event.
 
-**Prototype** (only when the designer chose Figma Make, and only after the Design Engineer's preflight)
+**Prototype** (only when the designer chose Figma Make, and only after the Design System Designer's preflight)
 6. `figma-make-prototyping`: an interactive prototype connected to the design system library.
 7. `synthetic-data`: realistic data for each persona, plus edge-case datasets loaded into the Make prototype.
 
@@ -93,7 +93,7 @@ Flows are always drawn in FigJam and linked from the chosen deliverable. HTML ou
 ## Handoff
 
 - **After Define → UI Designer and UX Writer (Design):** the agreed brief (problem, users, metrics, constraints, locales), scope, IA and navigation model, links to the flows, the full state inventory for each screen, roles and permissions, micro-interactions, edge cases, analytics events, and the glossary.
-- **After Prototype (Make) → Design Engineer (feasibility) and UX Researcher (Validate):** the Make URL, coverage, how to switch datasets, known limitations.
+- **After Prototype (Make) → Design Engineer (feasibility), Design System Designer (lint) and UX Researcher (Validate):** the Make URL, coverage, how to switch datasets, known limitations.
 - **After accessibility audit → Design Lead:** the gate input, plus each issue with its owner (UI Designer, UX Writer or Design Engineer).
 
 ## Rules

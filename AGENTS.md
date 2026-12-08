@@ -4,14 +4,14 @@ Instructions for AI coding agents (and humans) working **on** this repository. P
 
 ## What this repo is
 
-A Claude Code plugin marketplace with one plugin, `design-agent`. It gives a product design team a single `/design-agent` command. A **Design Lead** orchestrator runs work through seven phases (Discover, Define, Design, Prototype, Validate, Deliver, Learn) and delegates to five specialist subagents: UX Researcher, UX Designer, UI Designer, UX Writer and Design Engineer. It uses 36 skills, has human gates, and saves to Notion and Jira.
+A Claude Code plugin marketplace with one plugin, `design-agent`. It gives a product design team a single `/design-agent` command. A **Design Lead** orchestrator runs work through seven phases (Discover, Define, Design, Prototype, Validate, Deliver, Learn) and delegates to six specialist subagents: UX Researcher, UX Designer, UI Designer, UX Writer, Design Engineer and Design System Designer. It uses 37 skills, has human gates, and saves to Notion and Jira.
 
 ```
 .claude-plugin/marketplace.json     marketplace manifest (lists the plugin)
 design-agent/                       the plugin
   .claude-plugin/plugin.json        plugin manifest (name, version, license…)
   .mcp.json                         connector placeholders, env vars only
-  agents/*.md                       the five specialist subagents
+  agents/*.md                       the six specialist subagents
   skills/design-agent/SKILL.md      the Design Lead orchestrator = /design-agent
   skills/<skill>/SKILL.md           workflow skills
   skills/<skill>/references/        team-specific material (README lists what goes there)
@@ -23,9 +23,9 @@ scripts/check_plugin.py             structure checks (CI runs them)
 
 1. **The orchestrator is a skill, not a command.** `design-agent/skills/design-agent/SKILL.md` must keep `name: design-agent`. Plugin commands are always namespaced (`/design-agent:design-agent`); a named plugin skill also answers to the bare `/design-agent`. Don't create a `commands/` folder.
 2. **Only the Design Lead talks to the designer.** Subagents can't ask the user questions, so every human gate lives in the orchestrator skill. Every agent sets `disallowedTools: Agent, AskUserQuestion`, so routing stays with the Lead.
-3. **The seven human gates are explicit "STOP AND ASK" steps** in the orchestrator: intake, deliverable format (once per phase), Figma or prototype, code or Figma Make, go/no-go, Approved for Dev, final review. Never turn a gate into a default.
+3. **The eight human gates are explicit "STOP AND ASK" steps** in the orchestrator: intake, deliverable format (once per phase), Figma or prototype, code or Figma Make, go/no-go, Approved for Dev, library gap, final review. Never turn a gate into a default.
 4. **Agents preload skills by namespaced name:** `skills:` entries are `design-agent:<skill>`. Every workflow skill is owned by at least one agent or by the Design Lead.
-5. **Always the design system.** Visual outputs use only design system components and tokens. Missing components are flagged as library gaps, never drawn as one-offs.
+5. **Always the design system.** Visual outputs use only design system components and tokens, and the Design System Designer owns everything about the library: checks (including component usage), new components, tokens and governance. Missing components are flagged as library gaps and go to the library-gap gate; they are never drawn as one-offs, and new components are built only in a library branch.
 6. **Industry-agnostic.** Skills hold general methods only. Anything specific to one product, industry, regulation, tech stack, metric set or brand voice goes in a skill's `references/` folder, never in `SKILL.md`, agent files, templates or manifests. CI enforces a list of forbidden terms (`scripts/check_plugin.py`).
 7. **Connectors fail loudly.** Every skill that needs a connector checks for it and says "Missing connector: <name>" instead of failing silently.
 8. **No credentials anywhere.** `.mcp.json` values come from `${ENV_VARS}`. Never commit tokens, API keys or personal data, including in `references/`.
