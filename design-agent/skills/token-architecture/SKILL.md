@@ -3,7 +3,7 @@ name: token-architecture
 description: Use when tokens need auditing, a new token is proposed, or theming and modes are involved. Reads tokens from Figma variables or the repo's token files, checks tiers (primitive, semantic, component), W3C DTCG format, theming and modes, and naming, and returns token audits and proposals. Used by the Design System Designer (tokens), and inside component-design.
 user-invocable: false
 metadata:
-  version: "0.3.0"
+  version: "1.0.0"
 ---
 
 # Token architecture
@@ -37,7 +37,7 @@ Keep the token system coherent and scalable, so every design decision is express
 7. **Find problems:** duplicates (same value and role, different names), orphans (unused), dead aliases, hardcoded values inside the token set, inconsistent scales, missing scopes.
 8. **Compare Figma vs repo** (if both): missing on one side, value differences, name differences.
 9. **Write proposals** for gaps: name, tier, type, value per mode, alias, scope, description, rationale, migration.
-10. **Return** the audit and proposals; library owners and the designer decide.
+10. **Return** the audit and proposals. For a gap blocking current work, name the token to use now (an existing semantic token, or the proposed one in the library branch). Merging and publishing go to the library owners' review; they never block the run.
 
 ## Knowledge
 
@@ -101,7 +101,7 @@ Pattern: `category.property.concept.variant.state` (for example `color.backgroun
 
 **Token audit:** summary (count per tier, issues by type) · tier violations · naming violations · mode gaps and contrast failures · duplicates and orphans · Figma ↔ repo differences.
 **Token proposals:** a table (name, tier, type, value per mode, alias, scope, description, rationale, migration) plus the DTCG JSON snippet.
-Proposals are recommendations under "Decisions needed".
+Proposals are listed under "Library owner review", not "Decisions needed".
 
 ## Quality checklist
 

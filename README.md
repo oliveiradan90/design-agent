@@ -11,8 +11,8 @@ Type `/design-agent <what you need>`. A **Design Lead** works out which phases t
 ```
 
 - **Not linear:** one specialist, a few, or the full run, in any order.
-- **Human gates:** you choose the destination, every deliverable format, Figma or prototype, code or Figma Make, go/no-go, Approved for Dev, and whether a library gap becomes a new component, and you do the final review.
-- **Always on-system:** every visual output uses only your design system's components and tokens. The Design System Designer checks every visual output against your Figma library or repo, including whether the right component is used, and designs new components by the library's rules when you ask for them.
+- **Human gates:** you choose the destination, every deliverable format, code or Figma Make, go/no-go and Approved for Dev, and you do the final review. The UI Designer, the UX Writer and the Design System Designer work without gates: they make their own calls, log them, and you can override them at the final review.
+- **Always on-system:** every visual output uses only your design system's components and tokens. The Design System Designer checks every visual output against your Figma library or repo, including whether the right component is used, and decides how each library gap is closed, building new components by the library's rules in a library branch.
 - **Industry-agnostic:** skills hold general methods. Your product's regulation, stack, metrics and voice go in each skill's `references/` folder.
 
 ## Install

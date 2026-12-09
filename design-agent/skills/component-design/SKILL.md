@@ -1,9 +1,9 @@
 ---
 name: component-design
-description: Use when the design system needs a new component, variant, property or pattern, for example after the designer chose "design a new component" at a library-gap gate, or for requests like "create a component for…" or "add a variant to…". Proves the library really lacks it (the reuse ladder), then defines anatomy, API, states, token bindings, layout, accessibility and content rules, builds it in a Figma library branch, documents it, and plans its coded counterpart. Returns a proposal; it never publishes the library. Used by the Design System Designer (design system work, any phase).
+description: Use when the design system needs a new component, variant, property or pattern, for example when any agent reports a library gap, or for requests like "create a component for…" or "add a variant to…". Decides how to close the gap with the reuse ladder, without a human gate, then defines anatomy, API, states, token bindings, layout, accessibility and content rules, builds it in a Figma library branch, documents it, and plans its coded counterpart. It never publishes the library or merges the branch. Used by the Design System Designer (design system work, any phase).
 user-invocable: false
 metadata:
-  version: "0.3.0"
+  version: "1.0.0"
 ---
 
 # Component design
@@ -14,7 +14,7 @@ Grow the design system the right way. A new component exists only when nothing i
 
 ## When to use
 
-- The designer chose **Design a new component** at a library-gap gate.
+- Any agent reported a library gap (a missing component, variant or token). You decide how to close it; there is no gate.
 - "Create a component for…", "we need a new pattern for…", "add a size/variant/property to…", "extend this component so it can…".
 - `ds-governance` triage decided "extend a component" or "new component" for a contribution.
 - `ds-linting` or `ds-preflight` keeps finding the same local component or override across files (a repeated gap).
@@ -33,7 +33,7 @@ Grow the design system the right way. A new component exists only when nothing i
 ## Method
 
 1. **Check connectors** and read the source of truth, the contribution model and this skill's references.
-2. **Climb the reuse ladder** (Knowledge). Search the Figma library, the coded library, deprecated items and other product files for something that already solves the need. Stop at the first rung that works and return that recommendation instead of a new component. Record what you searched and why each lower rung doesn't fit.
+2. **Climb the reuse ladder** (Knowledge). Search the Figma library, the coded library, deprecated items and other product files for something that already solves the need. Stop at the first rung that works and use it instead of a new component. That is your decision; log it with the reasoning. If no rung works and the need can't be met now (for example low reuse evidence and no time), log it for the backlog and name a stand-in from the library. Record what you searched and why each lower rung doesn't fit.
 3. **Check the evidence.** List the real use cases, with links. If the contribution model sets a minimum (for example "reuse in at least 2 places"), say whether it is met. A need with weak evidence is still a proposal, flagged as "low reuse evidence"; never a local one-off.
 4. **Define the anatomy:** each named part (container, label, leading and trailing slots, indicator…), which parts are required or optional, and which accept other components (slots).
 5. **Define the API:** variants (mutually exclusive visual options such as emphasis and size), boolean properties (show or hide a part), text properties, instance-swap properties and slots. Use the same names and values the code will use. Keep the variant matrix small (Knowledge).
@@ -44,9 +44,9 @@ Grow the design system the right way. A new component exists only when nothing i
 10. **Define content rules:** label length, capitalisation and punctuation, truncation, and placeholder text. Mark these for the UX Writer's review in the Handoff.
 11. **Build it in Figma**, only in a library **branch** (or a draft page if branching isn't available), never on the main library and never in a product file. Use existing primitives as nested instances, set up variants and properties, bind variables, use auto layout, and write the component description. Add a documentation frame: anatomy, variants, states, do and don't, usage.
 12. **Self-check.** Run `ds-linting` on the new component (it must PASS), then go through the component definition of done (Knowledge) and the quality checklist.
-13. **Plan the code counterpart:** a property mapping table (Figma property → code prop → type → default), the Code Connect mapping, and the list of stories (one per variant and state). This goes to the Design Engineer (`code-sync`) only after the proposal is approved.
+13. **Plan the code counterpart:** a property mapping table (Figma property → code prop → type → default), the Code Connect mapping, and the list of stories (one per variant and state). This goes to the Design Engineer (`code-sync`), who builds it in a draft PR linked to the library branch.
 14. **Version it.** Classify the change with semantic versioning (new component or property: MINOR; renamed or removed property or changed behaviour: MAJOR) and draft the changelog entry, as `ds-governance` defines.
-15. **Return the proposal.** Publishing to the library, merging the branch and building it in code are decisions: list them under "Decisions needed". The library owners and the designer decide.
+15. **Return the decision and the component.** Don't wait on the designer: log the decision with its reasoning. Publishing to the library and merging the branch belong to the library owners: list them under "Library owner review". They never block the run.
 
 ## Knowledge
 
@@ -117,7 +117,8 @@ The "when to use" and "when not to use" sections are what `ds-linting` checks co
 ```
 Need: <need> · Requested by: <role or designer> · Used in: <links>
 Reuse ladder: <rung reached> · Searched: <library, code, deprecated, product files> · Why lower rungs don't fit: <…>
-Recommendation: use existing | compose (pattern) | extend <component> | new component | new pattern
+Decision: use existing | compose (pattern) | extend <component> | new component | new pattern | backlog (stand-in: <component>)
+Reasoning: <why each lower rung doesn't fit>
 Evidence: <n use cases, links> · Meets contribution minimum: yes | no (low reuse evidence)
 Anatomy: [part · required/optional · accepts]
 API: [property · type (variant | boolean | text | instance swap | slot) · values · default · code prop]
@@ -130,7 +131,8 @@ Content rules: <limits, capitalisation, truncation> (for UX Writer review)
 Figma: <branch or draft page link> · Documentation: <link> · ds-linting: PASS
 Code plan: [Figma property → code prop → type → default] · Code Connect: <plan> · Stories: [list]
 Version: MAJOR | MINOR | PATCH · Changelog draft: <entry>
-Decisions needed: <publish/merge the branch? build in code? accept low reuse evidence?>
+Library owner review: <merge and publish the branch; low reuse evidence, if any>
+Decisions needed: None
 ```
 
 ## Quality checklist
@@ -143,7 +145,8 @@ Decisions needed: <publish/merge the branch? build in code? accept low reuse evi
 - [ ] Figma property names match the code props.
 - [ ] Documentation includes "when not to use".
 - [ ] `ds-linting` passes on the component.
-- [ ] Publishing, merging and building in code are listed as decisions, not done.
+- [ ] The decision and its reasoning are logged; no gate question was raised.
+- [ ] Publishing and merging are listed for library owner review, not done.
 
 ## References
 

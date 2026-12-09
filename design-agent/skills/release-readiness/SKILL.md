@@ -3,7 +3,7 @@ name: release-readiness
 description: Use when deciding whether a design is ready to go to delivery. Weighs the validation findings against the go/no-go criteria and the brief, decides which agent owns each fix (UI Designer, UX Writer, UX Designer or Design Engineer), and returns a go/no-go recommendation with reasons. The designer makes the decision; the gate re-runs after fixes. Used by the Design Lead (Validate).
 user-invocable: false
 metadata:
-  version: "0.3.0"
+  version: "1.0.0"
 ---
 
 # Release readiness
@@ -41,7 +41,7 @@ Turn the evidence into a clear, reasoned **recommendation** for the go/no-go gat
    - Wording, error messages, labels, alt text, locale overflow → **UX Writer**.
    - Flow logic, IA, navigation, interaction, spec gaps; Figma Make prototype issues → **UX Designer**.
    - Code, DOM and ARIA, performance, data, code prototype or build bugs → **Design Engineer**.
-   - Library-level problems (a component or token is itself at fault, or missing) → **Design System Designer**, as a library gap; the designer decides at the library-gap gate whether it gets a new or fixed component, a workaround from the UI Designer, or goes to the backlog.
+   - Library-level problems (a component or token is itself at fault, or missing) → **Design System Designer**, as a library gap; it decides whether it gets a new or fixed component, the closest existing one from the UI Designer, or goes to the backlog with a stand-in.
 7. **Define the re-run:** which checks must run again (only the affected ones, plus preflight if visuals changed).
 8. **Return** the recommendation, reasons per criterion, the fix routing and the re-run plan, flagged clearly as a recommendation for the designer.
 

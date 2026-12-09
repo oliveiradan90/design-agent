@@ -3,7 +3,7 @@ name: context-handoff
 description: Use before delegating to any design-agent subagent (UX Researcher, UX Designer, UI Designer, UX Writer, Design Engineer, Design System Designer) and after each one returns. Reads and updates the shared brief, decision log and insight repository on the initiative's Notion page, and builds a handoff packet with only the context the next agent needs for its phase. Used by the Design Lead.
 user-invocable: false
 metadata:
-  version: "0.3.0"
+  version: "1.0.0"
 ---
 
 # Context handoff
@@ -44,9 +44,9 @@ Pass: <e.g. "UI Designer pass 1: composition", "Design System Designer: ds-prefl
 Skills to run: <from the plan, in order>
 
 ## Gate answers
+<For the UI Designer, the UX Writer and the Design System Designer, write "None: works without gates" and list only the destination>
 - Deliverable format for this phase: <answer>
 - <other gates for this phase>: <answer>
-- Design system report format: <answer, if asked>
 - Destination: <Notion page | Jira epic "<name>", owner <person> | Jira task "<name>", owner <person>>
 
 ## Brief (slice)
@@ -75,7 +75,7 @@ Skills to run: <from the plan, in order>
    - Decision log: append new entries; never edit past entries (supersede them).
    - Insight repository: add new atomic entries; update confidence on existing ones and cite the new evidence.
 7. **File the deliverable:** write it into the phase's section of the Notion page, tagged with the agent's role, or add a link there and in the links block.
-8. **Raise decisions:** the Design Lead asks the designer about every "Decisions needed" item. Never resolve them on the designer's behalf.
+8. **Raise decisions:** the Design Lead asks the designer about every "Decisions needed" item. Never resolve them on the designer's behalf. The UI Designer, the UX Writer and the Design System Designer work without gates and return "None": log their decisions as "Decided by <role>", and file the Writer's open items and the Design System Designer's library owner review items on the Notion page without asking.
 9. **Collect gate inputs** for Validate (usability from the UX Researcher, accessibility from the UX Designer and the Design Engineer, the latest design system check from the Design System Designer) so `release-readiness` has all of them.
 10. **Log what was asked and answered** at each gate as decision-log entries.
 
@@ -98,12 +98,13 @@ Skills to run: <from the plan, in order>
 
 ### The decision log
 
-Each entry: `ID · Date · Decision · Options considered · Rationale · Decided by (designer name or "gate: <gate>") · Agent · Evidence links · Status (active / superseded by ID)`.
+Each entry: `ID · Date · Decision · Options considered · Rationale · Decided by (designer name, "gate: <gate>", "UI Designer", "UX Writer" or "Design System Designer") · Agent · Evidence links · Status (active / superseded by ID)`.
 
 Rules:
 - Append only. To change a decision, add a new entry that supersedes the old one.
 - Every human gate answer is a decision entry.
 - Agents propose; the designer decides. An agent recommendation is logged as "Recommended by <role>" (for example "Recommended by UX Designer"), never as a decision.
+- Exception: the UI Designer, the UX Writer and the Design System Designer work without gates. Their choices are logged as "Decided by UI Designer", "Decided by UX Writer" or "Decided by Design System Designer", with the reasoning, and stay active unless the designer overrides them at the final review.
 
 ### The insight repository (atomic research)
 
@@ -130,7 +131,7 @@ Rules:
 | UI Designer · Design (pass 2) | Same as pass 1 | Same | — | Writer's copy, locale report, layout flags |
 | Design System Designer · DS check | Constraints | DS exceptions, accepted gaps, earlier component decisions | — | Links to the output to check |
 | Design System Designer · Prototype (preflight) | Constraints | DS exceptions, accepted gaps | — | Figma links for every screen in scope |
-| Design System Designer · new component | Constraints, platforms, locales | Library-gap gate answer, earlier component decisions | — | The library gap (need, where, closest, why not, proposed API), screens and spec states that need it |
+| Design System Designer · library gap or new component | Constraints, platforms, locales | Earlier component decisions, accepted exceptions | — | The library gap (need, where, closest, why not, proposed API), screens and spec states that need it |
 | Design System Designer · tokens or governance | Constraints, themes and modes in scope | DS decisions, accepted exceptions | — | Token gaps or drift found by lint or code sync |
 | Design Engineer · Prototype | Scope, constraints, locales | Design decisions, build gate answer | Personas for datasets | Figma links, spec states, copy keys and ICU messages, the Design System Designer's preflight result |
 | UX Designer · Prototype (Make) | Scope, constraints | Build gate answer | Personas for datasets | Figma links, spec states, copy, preflight result |
@@ -138,10 +139,10 @@ Rules:
 | UX Designer · Validate | Markets, constraints | Accessibility policy decisions | — | Figma links, prototype URL |
 | Design Engineer · Validate | — | — | — | Prototype URL, accessibility audit issues |
 | Design Lead · release-readiness | Success criteria | Accepted risks | — | Gate inputs from Researcher, UX Designer, Design Engineer; latest DS check from the Design System Designer |
-| UI Designer · Deliver | Scope, constraints | Approved for Dev, go decision | — | Final Figma links, spec, validation report, a11y requirements |
+| UI Designer · Deliver | Scope, constraints | Go decision (Approved for Dev comes after this step) | — | Final Figma links, spec, validation report, a11y requirements |
 | Design Engineer · Deliver | Constraints, metrics (analytics events) | Approved for Dev | — | Dev spec, Figma links, PRs, Jira item |
-| Design Engineer · library code | Constraints | The approval of the component or token proposal | — | The proposal's property mapping, Code Connect plan, story list, token JSON |
-| UI Designer · library gap | Constraints | Library-gap gate answer | — | The gap, and the closest existing component or the newly approved one |
+| Design Engineer · library code | Constraints | The Design System Designer's decision for the component or token | — | The proposal's property mapping, Code Connect plan, story list, token JSON |
+| UI Designer · library gap | Constraints | The Design System Designer's gap decision | — | The gap, and what to use: the closest existing component, composition, extension, new component (library branch) or stand-in |
 | UX Researcher · Learn | Success metrics, guardrails, baselines | Launch decisions | All insights on the topic | Release facts and analytics events from the Design Engineer |
 | Design Lead · design-retro | Whole brief | Whole log | Whole repository | All agents' outputs |
 

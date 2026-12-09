@@ -1,9 +1,9 @@
 ---
 name: handoff-spec
-description: Use when an approved design goes to engineering. Writes the dev spec (layout, tokens, component props, states, breakpoints, motion), acceptance criteria as Given/When/Then and redlines using token names, and attaches it to the Jira ticket. Used by the UI Designer (Deliver) after Approved for Dev.
+description: Use when a design is being handed off to engineering. Writes the dev spec (layout, tokens, component props, states, breakpoints, motion), acceptance criteria as Given/When/Then and redlines using token names, and attaches it to the Jira ticket as a draft that the designer then approves. Used by the UI Designer (Deliver, before the Approved for Dev gate).
 user-invocable: false
 metadata:
-  version: "0.2.0"
+  version: "1.0.0"
 ---
 
 # Handoff spec
@@ -14,7 +14,7 @@ Give engineers everything they need to build the design exactly as intended, wit
 
 ## When to use
 
-Only after the designer has marked the work **Approved for Dev**. Then: "hand off", "write the dev spec", "acceptance criteria".
+At the start of Deliver, with no gate before it: "hand off", "write the dev spec", "acceptance criteria". The spec is what the designer reviews at the Approved for Dev gate, which the Design Lead asks after this skill returns.
 
 ## Inputs
 
@@ -24,7 +24,7 @@ Only after the designer has marked the work **Approved for Dev**. Then: "hand of
 
 ## Method
 
-1. **Check connectors** and confirm the Approved for Dev decision is in the packet.
+1. **Check connectors.** Don't wait for Approved for Dev: write the spec and mark it **Draft: awaiting Approved for Dev** until the Design Lead logs the approval.
 2. **Read the design context** for each frame (layout, components, variables, Code Connect snippets).
 3. **Layout:** grid, containers, spacing (token names), alignment, responsive behaviour per breakpoint.
 4. **Components:** for each instance, the code component, props and variant (via Code Connect), slot content.
@@ -36,7 +36,7 @@ Only after the designer has marked the work **Approved for Dev**. Then: "hand of
 10. **Analytics:** events and properties from the spec.
 11. **Acceptance criteria** as Given/When/Then for each story and state.
 12. **Redlines** only where a value isn't already obvious from components and tokens.
-13. **Attach** to the Jira ticket (or create sub-tasks per screen or component); link the Figma frames and the Notion page.
+13. **Attach** the draft to the Jira ticket and link the Figma frames and the Notion page. List the proposed sub-tasks per screen or component in the spec; the Design Lead creates them only after Approved for Dev.
 
 ## Knowledge
 
@@ -79,7 +79,7 @@ Rules: one behaviour per scenario; observable outcomes; include accessibility an
 
 ## Output
 
-A dev spec attached to the Jira ticket (and in the chosen format: HTML page, Figma canvas file, Notion page or FigJam file):
+A dev spec attached to the Jira ticket and linked from the Deliver section of the Notion page, marked Draft until Approved for Dev:
 1. Overview and links (Figma, Notion, prototype).
 2. Per screen: layout, components and props, tokens, states, breakpoints, motion, accessibility, analytics, edge cases.
 3. Acceptance criteria (Given/When/Then).
@@ -88,7 +88,7 @@ A dev spec attached to the Jira ticket (and in the chosen format: HTML page, Fig
 
 ## Quality checklist
 
-- [ ] The Approved for Dev decision is recorded.
+- [ ] The spec is marked Draft: awaiting Approved for Dev (the Design Lead marks it Approved after the gate).
 - [ ] Every value is a token name; no raw values.
 - [ ] Every component has its code name and props.
 - [ ] Every state and breakpoint is specified.

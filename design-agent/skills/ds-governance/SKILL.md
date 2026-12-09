@@ -3,7 +3,7 @@ name: ds-governance
 description: Use for the health of the design system over time. Keeps the Figma library and the repo in sync, applies the contribution model, semantic versioning and changelogs, manages deprecation, reads usage analytics and detects duplicates, and produces a monthly health report and deprecation proposals. Used by the Design System Designer (governance).
 user-invocable: false
 metadata:
-  version: "0.3.0"
+  version: "1.0.0"
 ---
 
 # Design system governance
@@ -94,7 +94,7 @@ Adoption rate · detach rate · Figma ↔ code parity (% of components mapped an
 
 **Monthly health report:** headline · health metrics with trend · sync status (Figma ↔ repo) · top detached components · duplicates · repeated gaps · contributions status · pending releases (version, changelog draft) · risks.
 **Deprecation proposals:** item · reason · usage · replacement · migration guide · proposed timeline.
-All proposals are listed under "Decisions needed".
+All proposals are listed under "Library owner review", not "Decisions needed"; they never block the run.
 
 ## Quality checklist
 
@@ -102,7 +102,7 @@ All proposals are listed under "Decisions needed".
 - [ ] Every deprecation has a replacement, usage data and a timeline.
 - [ ] Version bumps follow semver rules.
 - [ ] Repeated gaps are surfaced as contribution proposals.
-- [ ] Nothing is deprecated or removed without a decision.
+- [ ] Nothing is deprecated or removed without the library owners' review.
 
 ## References
 

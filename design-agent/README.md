@@ -2,7 +2,7 @@
 
 One shared, repeatable product design workflow for Claude Code.
 
-Designers type **`/design-agent <request>`**. The **Design Lead** (the orchestrator) works out which phases the request needs (Discover, Define, Design, Prototype, Validate, Deliver, Learn) and which of six specialists does each step: UX Researcher, UX Designer, UI Designer, UX Writer, Design Engineer and Design System Designer. It asks the designer at every human gate, delegates the work, and saves everything to one Notion page (plus a Jira epic or task when asked). Every visual output uses only the team's design system, and the Design System Designer checks that the right components are used and that new ones follow the library's rules. The plugin holds general methods only; your product's specifics go in `references/` folders, so the same plugin works for any product in any industry.
+Designers type **`/design-agent <request>`**. The **Design Lead** (the orchestrator) works out which phases the request needs (Discover, Define, Design, Prototype, Validate, Deliver, Learn) and which of six specialists does each step: UX Researcher, UX Designer, UI Designer, UX Writer, Design Engineer and Design System Designer. It asks the designer at every human gate, delegates the work (the UI Designer, the UX Writer and the Design System Designer work without gates), and saves everything to one Notion page (plus a Jira epic or task when asked). Every visual output uses only the team's design system, and the Design System Designer checks that the right components are used and that new ones follow the library's rules. The plugin holds general methods only; your product's specifics go in `references/` folders, so the same plugin works for any product in any industry.
 
 ```
 /design-agent Audit this screen for accessibility
@@ -42,12 +42,12 @@ The phases stay the same. In each phase, the Design Lead calls the agents that o
 | --- | --- | --- |
 | **Discover** | UX Researcher: research plan → competitor benchmark → synthetic friction scan → synthesis | Notion page, HTML page or FigJam file? |
 | **Define** | UX Designer: brief → prioritisation → IA → flows → UX spec | Notion page, HTML page or FigJam file? |
-| **Design** | UI Designer: screens → UX Writer: copy, localization → UI Designer: critique and fixes → Design System Designer: design system check | Figma file or prototype? |
+| **Design** | UI Designer: screens → UX Writer: copy, localization → UI Designer: critique and fixes → Design System Designer: design system check | None: always a Figma file |
 | **Prototype** | Design System Designer: library preflight → *build gate* → code (Design Engineer) or Figma Make (UX Designer) → data → feasibility → design system check | Figma Make or real code prototype? |
 | **Validate** | UX Researcher: usability → UX Designer: accessibility audit → Design Engineer: assistive-tech walkthroughs → Design Lead: go/no-go recommendation → *gate* → UX Researcher: report | Notion page, FigJam file or Figma Slides? |
-| **Deliver** | *Approved for Dev gate* → UI Designer: handoff spec → Design Engineer: code sync, visual QA → Design System Designer: design system check on the PRs | HTML page, Figma canvas file, Notion page or FigJam file? |
+| **Deliver** | UI Designer: handoff spec (draft) → *Approved for Dev gate* → Design Engineer: code sync, visual QA → Design System Designer: design system check on the PRs | HTML page, Figma canvas file, Notion page or FigJam file? (asked with Approved for Dev) |
 | **Learn** | UX Researcher: insights, experiments, impact → Design Lead: retro | Notion page, FigJam file, HTML page or Figma Slides? |
-| *Design system work* (always on) | Design System Designer: checks after every visual output (including component usage), new components after the library-gap gate, tokens, governance → Design Engineer: code for approved library changes | Notion page or HTML page? (Lint comments always go on Figma and PRs.) |
+| *Design system work* (always on) | Design System Designer: checks after every visual output (including component usage), decides how each library gap is closed (new components in a library branch), tokens, governance → Design Engineer: code for new library components and tokens (draft PR) | None: the report goes on the Notion page; lint comments go on Figma and PRs |
 
 ### How it works
 
@@ -63,13 +63,13 @@ The workflow stops and asks the designer at each of these. It never assumes the 
 | Gate | Where | The designer decides |
 | --- | --- | --- |
 | Intake | Start | Notion page, Jira epic or Jira task (plus name and owner for Jira) |
-| Deliverable format | Before every phase | The format from that phase's list |
-| Figma or prototype | Design | Hand off a Figma file, or build a prototype |
+| Deliverable format | Before the first agent in a phase that needs it | The format from that phase's list |
 | Code or Figma Make | Prototype, after the Design System Designer's preflight | Real production stack, or Figma Make |
 | Go / no-go | Validate, after the Design Lead's recommendation | Send to delivery, or back to fix |
-| Approved for Dev | Before Deliver | The design is ready to build |
-| Library gap | Whenever an agent reports a missing component, variant or token | Design a new component (Design System Designer), use the closest existing one, or log it for the backlog |
+| Approved for Dev | Deliver, after the UI Designer's handoff spec and before any build work | The design is ready to build |
 | Final review | End | Approve the Notion page |
+
+**Agents that work without gates.** The **UI Designer**, the **UX Writer** and the **Design System Designer** never wait on you. The UI Designer designs the screens in Figma, chooses between valid on-system layouts and logs why, and writes the handoff spec as a draft that you then approve at Approved for Dev. The Writer chooses terminology and tone, always writes the copy deck to the Notion page, and marks missing legal wording with a placeholder as an open item. The Design System Designer always reports on the Notion page, decides how each library gap is closed with the reuse ladder (closest existing component, composition, extension, new component in a library branch, or backlog with a stand-in), and lists publishing and merging for the library owners' own review. Their decisions are in the decision log and in the final summary, so you can override any of them.
 
 ---
 
@@ -136,8 +136,8 @@ The plugin ships with `.mcp.json` placeholders. It contains **no credentials**. 
 
 1. The Design Lead asks where the result should live (Notion page, Jira epic or Jira task). For Jira it also asks the name and the person responsible.
 2. It shows a one-line plan, for example: `Plan: Define [UX Designer] → Design [UI Designer → UX Writer → UI Designer] → DS check [Design System Designer].`
-3. Before each phase, it asks for the deliverable format, plus that phase's gates.
-4. Agents do the work. You answer any decisions they raise (library gaps, go/no-go, and so on).
+3. It asks for the deliverable format before the agents that need it, plus each phase's gates.
+4. Agents do the work. You answer any decisions they raise (go/no-go, and so on). The UI Designer, the UX Writer and the Design System Designer don't stop to ask: they decide layouts, terminology and library gaps themselves and log each decision with its reasoning, which you can override at the final review.
 5. Everything is saved to the Notion page; the Jira item is created and linked.
 6. You approve the page or request changes.
 

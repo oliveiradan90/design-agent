@@ -2,6 +2,30 @@
 
 All notable changes to this plugin are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the plugin uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] - 2026-12-09
+
+### Removed
+
+- **Library-gap gate.** The Design Lead no longer stops to ask how a library gap is handled.
+- **Figma-or-prototype gate.** The Design phase always delivers a Figma file. The Prototype phase runs only when the plan includes it (the request asks for a prototype, or a later step such as a usability test needs one); the code-or-Figma-Make gate still applies. The Design Lead now has six human gates.
+- **Design system report format question.** Design system reports always go on the Notion page; lint comments still go on the Figma file or PR.
+
+### Changed
+
+- The **UI Designer** works without human gates. It chooses between valid on-system layouts itself and logs the choice with its reasoning, always puts screens in the Figma file, and returns "Decisions needed: None".
+- The **UX Writer** works without human gates. It chooses terminology and tone itself and logs them with its reasoning, always writes the copy deck to the Notion page and the copy to the Figma text layers, and marks missing legal wording with a "[Legal review needed: …]" placeholder under a new "Open items" section instead of raising a decision.
+- The **Design System Designer** works without human gates. It decides how each library gap is closed with the reuse ladder (closest existing component, composition, extension, new component in a library branch, or backlog with a stand-in), logs each decision with its reasoning, and returns "Decisions needed: None". Publishing, merging, deprecations and new standing exceptions go under a new "Library owner review" section for the library owners' own review, never as a gate. It never grants one-time exceptions.
+- **Approved for Dev** is now asked after the UI Designer's handoff spec instead of before Deliver. `handoff-spec` writes the spec as "Draft: awaiting Approved for Dev"; the Design Lead marks it Approved and creates the Jira sub-tasks only after the designer approves. No build work starts before the approval. The Deliver deliverable question is asked together with it, for the Design Engineer's outputs.
+- The deliverable-format question is asked before the first agent in a phase that needs it, not before the phase starts.
+- Phases or steps that run only the UI Designer, the UX Writer or the Design System Designer skip the deliverable-format question.
+- The Design Engineer builds the coded counterpart of new library components and tokens in a draft PR linked to the library branch, without waiting for an approval in the run.
+- The final review summary lists the decisions the UI Designer, the UX Writer and the Design System Designer made, so the designer can override them.
+- `component-design`, `ds-preflight`, `token-architecture`, `ds-governance`, `ds-first-composition`, `release-readiness`, `ux-copy`, `code-sync`, `handoff-spec`, `request-routing` and `context-handoff` follow the gate-free flow. The Design Engineer agent builds library code without waiting for approval and never merges it. The UI Designer swaps in whatever the Design System Designer decided.
+- `design-retro`: patterns that need a new component go to the Design System Designer (it still named the Design Engineer).
+- Notion template: the library-gaps table records the Design System Designer's decision and reasoning, plus a "Library owner review" block; the UX Writer's section lists terminology decisions and open items; the UI Designer's sections list layout decisions and mark the dev spec Draft until Approved for Dev.
+- READMEs and `AGENTS.md`: six gates, and the three agents that work without gates.
+- Every changed skill's `metadata.version` is now 1.0.0.
+
 ## [0.3.0] - 2026-12-08
 
 ### Added

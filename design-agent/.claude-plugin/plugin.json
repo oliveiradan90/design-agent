@@ -1,7 +1,7 @@
 {
   "name": "design-agent",
   "displayName": "Design Agent",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "One /design-agent command: a Design Lead routes product design work through Discover, Define, Design, Prototype, Validate, Deliver and Learn with six specialist agents, human gates and the team's design system.",
   "author": {
     "name": "oliveiradan90",

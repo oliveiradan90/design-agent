@@ -3,7 +3,7 @@ name: ux-copy
 description: Use when screens need copy or existing copy needs review. Writes interface text in the team's voice and tone using content patterns for errors, empty states, confirmations and CTAs, plain language, inclusive language and the industry and legal phrasing from references, with reasoning for each choice. Used by the UX Writer (Design).
 user-invocable: false
 metadata:
-  version: "0.2.0"
+  version: "1.0.0"
 ---
 
 # UX copy
@@ -36,7 +36,7 @@ Write interface text that helps people act: clear, short, consistent with the br
 7. **Check length** against the component limits and localization expansion (leave room for about 30–40% growth).
 8. **Write the reasoning** for each non-trivial string (pattern used, tone, constraint).
 9. **Update Figma text layers** if requested and connected, keeping text styles; never detach components to change text.
-10. **Return** the copy deck and open questions (for example legal review needed).
+10. **Return** the copy deck, the terminology choices you made (with reasoning, for the decision log) and open items (for example legal review needed). Don't wait for answers: choose and log, and put a marked placeholder where legal wording is missing.
 
 ## Knowledge
 
@@ -78,7 +78,7 @@ Write interface text that helps people act: clear, short, consistent with the br
 - Disclosures, consent text, terms, risk warnings and regulated wording come **only** from references, copied exactly, with the source cited.
 - Pair required legal text with a plain-language summary when allowed.
 - Consent must be specific, informed, unambiguous and as easy to withdraw as to give; never pre-ticked; never bundled with unrelated terms.
-- If required wording is missing from references, flag "Legal review needed" and do not invent it.
+- If required wording is missing from references, put a marked placeholder ("[Legal review needed: <what>]"), list it as an open item, and do not invent it.
 
 ### Inclusive language
 

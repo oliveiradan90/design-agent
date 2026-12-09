@@ -3,7 +3,7 @@ name: ds-first-composition
 description: Use when screens need to be designed. Composes first-draft screens in Figma only from the team's design system library components and tokens, on the grid and spacing scale, and flags missing components instead of drawing one-offs. Used by the UI Designer (Design).
 user-invocable: false
 metadata:
-  version: "0.3.0"
+  version: "1.0.0"
 ---
 
 # Design-system-first composition
@@ -91,7 +91,7 @@ Categories: colour, typography, spacing, sizing, radius, border width, elevation
 1. Does an existing component (any variant) meet the need? → Use it.
 2. Can existing components be composed to meet it? → Compose; document the pattern.
 3. Is the need a one-off for this screen? → Rethink the design to use existing parts.
-4. Is it a repeated need across products? → Log a library gap with need, use cases, proposed API and states. Never build it locally in the design file. The Design Lead asks the designer how to handle it; if they choose a new component, the Design System Designer creates it with `component-design`.
+4. Is it a repeated need across products? → Log a library gap with need, use cases, proposed API and states. Never build it locally in the design file. The Design Lead sends it to the Design System Designer, which decides how to close it with `component-design` (closest existing component, extension, new component or backlog), and you swap in what it decided.
 
 ### Figma connector workflow
 

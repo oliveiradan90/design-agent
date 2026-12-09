@@ -3,7 +3,7 @@ name: ds-preflight
 description: Use before building any prototype, to check the designs against the design system library in Figma and code. Runs ds-linting, reads the Code Connect map to confirm every component has a coded counterpart, separates blocking issues from warnings, and logs library gaps. Returns a pass/fail report. Used by the Design System Designer (Prototype, before the build gate).
 user-invocable: false
 metadata:
-  version: "0.3.0"
+  version: "1.0.0"
 ---
 
 # Design system preflight
@@ -71,7 +71,7 @@ Each violation has: rule, location (node), what was found, the correct token or 
 
 ### Logging library gaps
 
-Per gap: need, where it's used, closest existing component, why it doesn't fit, Figma status (exists / missing), code status (exists / missing / differs), proposed next step (use closest, request component, accept one-time exception). Gaps go to the decision log for the designer and the library owners.
+Per gap: need, where it's used, closest existing component, why it doesn't fit, Figma status (exists / missing), code status (exists / missing / differs), next step (use closest, compose, extend, new component through `component-design`, or backlog with a stand-in). Never grant a one-time exception; only standing exceptions count. Gaps go to the decision log, and the Design System Designer closes them without a gate.
 
 ## Output
 

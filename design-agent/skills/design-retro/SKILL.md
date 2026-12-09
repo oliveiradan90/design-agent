@@ -3,7 +3,7 @@ name: design-retro
 description: Use at the end of an initiative or a cycle, to run a design retrospective. Picks a retro format, cleans up the decision log, and turns learnings into reusable patterns and research nuggets for the insight repository. Used by the Design Lead (Learn).
 user-invocable: false
 metadata:
-  version: "0.2.0"
+  version: "1.0.0"
 ---
 
 # Design retro
@@ -64,7 +64,7 @@ Facilitation rules: blameless; facts before opinions; everyone contributes befor
 
 ### Reusable patterns
 
-Pattern entry: **name** · problem it solves · context (when it applies, when not) · solution (components and tokens used, link to Figma) · evidence it works (metrics, test results) · related patterns · owner. Patterns that need a new component go to the Design Engineer (library gap) and the UI Designer as a proposal.
+Pattern entry: **name** · problem it solves · context (when it applies, when not) · solution (components and tokens used, link to Figma) · evidence it works (metrics, test results) · related patterns · owner. Patterns that need a new component go to the Design System Designer as a library gap.
 
 ### Research nuggets
 

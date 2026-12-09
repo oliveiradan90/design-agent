@@ -17,12 +17,12 @@
 | --- | --- | --- | --- | --- |
 | Discover | yes / no | UX Researcher | | |
 | Define | yes / no | UX Designer | | |
-| Design | yes / no | UI Designer, UX Writer | Figma file / prototype | |
+| Design | yes / no | UI Designer, UX Writer | Figma file (always) | |
 | Prototype | yes / no | Design System Designer (preflight), Design Engineer, UX Designer (Make) | Figma Make / real code | |
 | Validate | yes / no | UX Researcher, UX Designer, Design Engineer, Design Lead | | |
 | Deliver | yes / no | UI Designer, Design Engineer | (Approved for Dev: yes / no) | |
 | Learn | yes / no | UX Researcher, Design Lead | | |
-| Design system checks and work | always on | Design System Designer; Design Engineer (code for approved library changes) | | |
+| Design system checks and work | always on | Design System Designer; Design Engineer (code for new library components and tokens) | Notion page (no gate) | |
 
 ---
 
@@ -68,12 +68,12 @@ Synthetic results are hypotheses: source type "synthetic", confidence at most "l
 
 ## Design
 
-**UI Designer:** {{Figma links per screen and state, component mapping, critique, library gaps}}
-**UX Writer:** {{copy deck, locale overflow report, strings needing legal review}}
+**UI Designer:** {{Figma links per screen and state, component mapping, layout decisions, critique, library gaps}}
+**UX Writer:** {{copy deck, locale overflow report, terminology decisions, open items (strings needing legal review)}}
 
 ## Prototype
 
-**Design System Designer:** {{preflight report and library gaps}}
+**Design System Designer:** {{preflight report, library gaps and how each was closed}}
 **Design Engineer:** {{code prototype URL, datasets, feasibility risk list}}
 **UX Designer:** {{Figma Make prototype, datasets, prompt log (if Make was chosen)}}
 
@@ -90,7 +90,7 @@ Synthetic results are hypotheses: source type "synthetic", confidence at most "l
 ## Deliver
 
 Approved for Dev: {{by, date}}
-**UI Designer:** {{dev spec, acceptance criteria}}
+**UI Designer:** {{dev spec, acceptance criteria (Draft until Approved for Dev)}}
 **Design Engineer:** {{code sync PRs, Storybook updates, QA report, tickets}}
 
 ## Learn
@@ -107,10 +107,14 @@ Approved for Dev: {{by, date}}
 
 ### Library gaps
 
-| Gap (need · where) | Closest existing component | Designer decision (new component / closest existing / backlog) | Proposal link (Figma branch) | Status (proposed / approved / published / coded) |
-| --- | --- | --- | --- | --- |
+| Gap (need · where) | Closest existing component | Design System Designer decision (closest existing / compose / extend / new component / backlog + stand-in) | Reasoning | Link (Figma branch) | Status (built in branch / in library owner review / published / coded) |
+| --- | --- | --- | --- | --- | --- |
 
-**Design Engineer:** {{coded counterparts of approved components and tokens: PRs, stories, Code Connect}}
+### Library owner review
+
+{{items only the library owners can do: merge and publish branches, deprecations, new standing exceptions. Not a gate in this run}}
+
+**Design Engineer:** {{coded counterparts of new components and tokens: draft PRs, stories, Code Connect}}
 
 ---
 
