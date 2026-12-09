@@ -88,6 +88,17 @@ To install it for everyone automatically, an admin can add the marketplace and e
 
 If your team customises the plugin (for example, removing connectors you don't use), fork [the repo](https://github.com/oliveiradan90/design-agent) and add your fork instead: `/plugin marketplace add <your-org>/<your-fork>`. Keep your `references/` material in your own private fork or folder; never commit secrets.
 
+### Update to a new version
+
+Refreshing the marketplace alone doesn't update a plugin that's already installed. Run both commands in a terminal, then restart Claude Code (open sessions keep the old version until then):
+
+```bash
+claude plugin marketplace update design-team-plugins
+claude plugin update design-agent@design-team-plugins
+```
+
+To check which version you have: `claude plugin list`.
+
 ### To try it locally
 
 ```

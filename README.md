@@ -26,6 +26,13 @@ In Claude Code:
 
 Then connect your tools (Notion, Jira, Figma, Mobbin, GitHub, analytics, Playwright) and add your team's references. See the **[plugin README](design-agent/README.md)** for connector setup, the full skill list, the human gates, and which references to add first.
 
+To update to a new version: refreshing the marketplace alone doesn't update a plugin that's already installed. Run both commands in a terminal, then restart Claude Code (open sessions keep the old version until then):
+
+```bash
+claude plugin marketplace update design-team-plugins
+claude plugin update design-agent@design-team-plugins
+```
+
 To try it from a clone without installing:
 
 ```bash
